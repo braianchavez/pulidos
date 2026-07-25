@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulidos El Inigualable | Pulido y restauración de pisos en CABA y GBA</title>
+<meta name="description" content="Pulido y lustrado de pisos de mármol, granito, mosaico, madera y hormigón. Devolvemos el brillo que tu piso se merece. Presupuesto sin cargo por WhatsApp.">
+<meta name="keywords" content="pulido de pisos, lustrado de pisos, plastificado de pisos de madera, hidrolaqueado, pulido de mármol, pulido de granito, restauración de pisos, abrillantado de pisos, pulido de mesadas de mármol, Buenos Aires">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Big+Shoulders+Text:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121214;
+  --bg-alt:#1b1b1e;
+  --bg-alt-2:#202023;
+  --cream:#f3f1ec;
+  --cream-dim:#c9c6bf;
+  --text-dim:#a8a6a0;
+  --gold:#c9a227;
+  --gold-light:#e8c96b;
+  --wood:#a9744a;
+  --wood-dark:#7a5334;
+  --line:rgba(243,241,236,0.1);
+  --radius:2px;
+  --wa:#25D366;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--cream);
+  font-family:'Sora',sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{list-style:none;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+h1,h2,h3,h4{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  line-height:1.05;
+}
+.eyebrow{
+  font-family:'Big Shoulders Text',sans-serif;
+  font-weight:600;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  font-size:13px;
+  color:var(--gold);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:'';
+  width:28px;height:1px;background:var(--gold);
+  display:inline-block;
+}
+section{padding:110px 0;position:relative;}
+@media(max-width:768px){section{padding:72px 0;}}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* shine sweep signature effect */
+.shine{position:relative;overflow:hidden;}
+.shine::after{
+  content:'';
+  position:absolute;
+  top:0;left:-150%;
+  width:60%;height:100%;
+  background:linear-gradient(115deg, transparent 0%, rgba(232,201,107,0.0) 30%, rgba(232,201,107,0.35) 50%, rgba(255,255,255,0.15) 55%, transparent 75%);
+  transform:skewX(-18deg);
+  pointer-events:none;
+  transition:left 1.1s cubic-bezier(.2,.7,.3,1);
+}
+.shine.in::after{left:120%;}
+
+/* ===== HEADER ===== */
+header{
+  position:fixed;top:0;left:0;right:0;
+  z-index:1000;
+  background:rgba(18,18,20,0.85);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  transition:background .3s ease;
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;max-width:1180px;margin:0 auto;
+}
+.logo{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-weight:900;font-size:22px;letter-spacing:0.5px;
+  text-transform:uppercase;
+}
+.logo span{color:var(--gold);}
+nav ul{display:flex;gap:32px;}
+nav a{
+  font-family:'Big Shoulders Text',sans-serif;
+  font-size:14px;font-weight:600;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--cream-dim);
+  transition:color .25s ease;
+  position:relative;
+}
+nav a:hover{color:var(--gold-light);}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'Big Shoulders Text',sans-serif;
+  font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  font-size:14px;
+  padding:13px 26px;
+  border-radius:var(--radius);
+  border:1px solid var(--wa);
+  background:var(--wa);
+  color:#fff;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(37,211,102,0.28);
+}
+.btn-outline{
+  background:transparent;border:1px solid var(--gold);color:var(--gold-light);
+}
+.btn-outline:hover{background:var(--gold);color:#161616;box-shadow:0 10px 24px rgba(201,162,39,0.25);}
+.nav-toggle{display:none;background:none;border:none;color:var(--cream);font-size:26px;cursor:pointer;}
+
+@media(max-width:900px){
+  nav{
+    position:fixed;top:64px;left:0;right:0;bottom:0;
+    background:var(--bg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:34px;
+    transform:translateX(100%);
+    transition:transform .35s ease;
+  }
+  nav.open{transform:translateX(0);}
+  nav ul{flex-direction:column;text-align:center;gap:26px;}
+  nav ul a{font-size:20px;}
+  .header-cta{display:none;}
+  .nav-toggle{display:block;}
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:150px 0 90px;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(201,162,39,0.08), transparent 55%),
+    linear-gradient(180deg, #121214 0%, #0d0d0f 100%);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;
+}
+@media(max-width:960px){.hero-grid{grid-template-columns:1fr;gap:48px;}}
+.hero h1{
+  font-size:clamp(38px,5.6vw,68px);
+  color:var(--cream);
+}
+.hero h1 em{
+  font-style:normal;
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--gold-light);
+}
+.hero p.lead{
+  margin-top:22px;
+  font-size:18px;
+  color:var(--cream-dim);
+  max-width:480px;
+}
+.hero-cta{margin-top:36px;display:flex;gap:16px;flex-wrap:wrap;}
+.hero-note{
+  margin-top:26px;
+  font-family:'Big Shoulders Text',sans-serif;
+  font-size:13px;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-dim);
+}
+.hero-note b{color:var(--gold-light);}
+
+/* compare slider */
+.compare{
+  position:relative;
+  border-radius:var(--radius);
+  overflow:hidden;
+  aspect-ratio:1/1.15;
+  box-shadow:0 30px 70px rgba(0,0,0,0.55);
+  border:1px solid var(--line);
+  cursor:ew-resize;
+  user-select:none;
+}
+.compare img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+}
+.compare .after-wrap{
+  position:absolute;inset:0;
+  overflow:hidden;
+  width:52%;
+}
+.compare .after-wrap img{width:auto;max-width:none;height:100%;}
+.compare-handle{
+  position:absolute;top:0;bottom:0;left:52%;
+  width:2px;background:var(--gold-light);
+  transform:translateX(-1px);
+  pointer-events:none;
+}
+.compare-handle::before{
+  content:'⇔';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:46px;height:46px;
+  background:var(--gold-light);
+  color:#161616;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;
+  box-shadow:0 6px 18px rgba(0,0,0,0.4);
+}
+.compare-tag{
+  position:absolute;bottom:16px;
+  font-family:'Big Shoulders Text',sans-serif;
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:12px;
+  padding:6px 12px;background:rgba(18,18,20,0.75);color:var(--cream);
+  border:1px solid var(--line);
+}
+.compare-tag.left{left:16px;}
+.compare-tag.right{right:16px;}
+
+/* ===== SECTION HEADS ===== */
+.section-head{max-width:640px;margin-bottom:56px;}
+.section-head h2{
+  font-size:clamp(30px,4vw,44px);
+  margin-top:14px;color:var(--cream);
+}
+.section-head p{margin-top:16px;color:var(--cream-dim);font-size:16.5px;}
+
+/* ===== SERVICIOS ===== */
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:var(--line);
+  border:1px solid var(--line);
+}
+@media(max-width:900px){.services-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:600px){.services-grid{grid-template-columns:1fr;}}
+.service-card{
+  background:var(--bg-alt);
+  padding:38px 32px;
+  transition:background .3s ease;
+  position:relative;
+}
+.service-card:hover{background:var(--bg-alt-2);}
+.service-card .num{
+  font-family:'Big Shoulders Display',sans-serif;
+  font-size:13px;color:var(--gold);letter-spacing:2px;
+}
+.service-card h3{
+  margin-top:14px;font-size:23px;color:var(--cream);
+}
+.service-card p{margin-top:12px;color:var(--text-dim);font-size:15px;}
+.service-card .benefit{
+  margin-top:16px;font-size:13px;
+  font-family:'Big Shoulders Text',sans-serif;
+  letter-spacing:1px;text-transform:uppercase;
+  color:var(--gold-light);font-weight:600;
+}
+
+/* ===== MATERIALES ===== */
+.materials{background:var(--bg-alt);}
+.chip-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;}
+.chip{
+  padding:12px 22px;
+  border:1px solid var(--line);
+  font-family:'Big Shoulders Text',sans-serif;
+  font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:14px;
+  color:var(--cream-dim);
+  transition:border-color .25s ease,color .25s ease;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold-light);}
+
+/* ===== WHY US ===== */
+.why-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:10px;
+}
+@media(max-width:900px){.why-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.why-grid{grid-template-columns:1fr;}}
+.why-item{padding-top:22px;border-top:1px solid var(--line);}
+.why-item h4{font-size:19px;color:var(--cream);}
+.why-item p{margin-top:8px;color:var(--text-dim);font-size:14.5px;}
+.why-icon{
+  width:44px;height:44px;border:1px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold-light);font-size:19px;margin-bottom:18px;
+}
+
+/* ===== ANTES DESPUES GALLERY ===== */
+.ad-strip{background:var(--bg-alt);}
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media(max-width:860px){.ad-grid{grid-template-columns:1fr;}}
+.ad-card{
+  position:relative;overflow:hidden;border:1px solid var(--line);
+}
+.ad-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.ad-card:hover img{transform:scale(1.04);}
+
+/* ===== GALERIA TRABAJOS ===== */
+.work-grid{
+  display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:repeat(2,260px);gap:20px;
+}
+.work-grid a:nth-child(1){grid-row:1/3;}
+@media(max-width:760px){
+  .work-grid{grid-template-columns:1fr;grid-template-rows:auto;}
+  .work-grid a:nth-child(1){grid-row:auto;}
+  .work-grid img{height:280px;}
+}
+.work-grid a{position:relative;overflow:hidden;display:block;border:1px solid var(--line);}
+.work-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.work-grid a:hover img{transform:scale(1.05);}
+
+/* ===== PROCESO ===== */
+.process{background:var(--bg-alt);}
+.process-list{margin-top:10px;}
+.process-item{
+  display:grid;grid-template-columns:90px 1fr;gap:28px;
+  padding:30px 0;border-top:1px solid var(--line);
+}
+.process-item:last-child{border-bottom:1px solid var(--line);}
+.process-item .step{
+  font-family:'Big Shoulders Display',sans-serif;font-size:44px;font-weight:800;color:var(--gold);
+}
+.process-item h4{font-size:21px;color:var(--cream);}
+.process-item p{margin-top:8px;color:var(--text-dim);font-size:15px;max-width:560px;}
+
+/* ===== OPINIONES ===== */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media(max-width:860px){.testi-grid{grid-template-columns:1fr;}}
+.testi-card{
+  background:var(--bg-alt);border:1px solid var(--line);padding:32px;
+}
+.testi-stars{color:var(--gold);letter-spacing:3px;font-size:16px;}
+.testi-card p{margin-top:16px;color:var(--cream-dim);font-size:15px;font-style:italic;}
+.testi-name{
+  margin-top:20px;font-family:'Big Shoulders Text',sans-serif;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13.5px;color:var(--cream);
+}
+
+/* ===== FAQ ===== */
+.faq{max-width:820px;}
+.faq-item{border-top:1px solid var(--line);}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;color:var(--cream);
+  padding:24px 0;font-family:'Big Shoulders Text',sans-serif;font-weight:600;
+  font-size:17px;letter-spacing:0.3px;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+}
+.faq-q .plus{color:var(--gold);font-size:22px;transition:transform .3s ease;flex:0 0 auto;margin-left:20px;}
+.faq-item.open .faq-q .plus{transform:rotate(45deg);}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  color:var(--text-dim);font-size:15px;
+}
+.faq-a-inner{padding-bottom:24px;max-width:640px;}
+
+/* ===== CTA FINAL ===== */
+.cta-final{
+  background:linear-gradient(135deg,#1b1b1e,#0d0d0f);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  text-align:center;
+}
+.cta-final h2{font-size:clamp(30px,5vw,52px);color:var(--cream);}
+.cta-final p{margin:18px auto 0;color:var(--cream-dim);max-width:520px;}
+.cta-final .hero-cta{justify-content:center;margin-top:34px;}
+
+/* ===== FOOTER ===== */
+footer{padding:64px 0 32px;background:var(--bg);}
+.footer-grid{
+  display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;
+  padding-bottom:40px;border-bottom:1px solid var(--line);
+}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;gap:32px;}}
+.footer-grid h4{
+  font-family:'Big Shoulders Text',sans-serif;letter-spacing:2px;text-transform:uppercase;
+  font-size:13px;color:var(--gold);margin-bottom:16px;
+}
+.footer-grid p, .footer-grid a{color:var(--text-dim);font-size:14.5px;display:block;margin-bottom:10px;}
+.footer-grid a:hover{color:var(--gold-light);}
+.footer-bottom{
+  padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:13px;color:var(--text-dim);
+  font-family:'Big Shoulders Text',sans-serif;letter-spacing:0.5px;
+}
+
+/* WhatsApp float */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:900;
+  width:60px;height:60px;border-radius:50%;
+  background:var(--wa);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 28px rgba(37,211,102,0.35);
+  animation:pulse 2.4s infinite;
+}
+.wa-float svg{width:30px;height:30px;fill:#fff;}
+@keyframes pulse{
+  0%{box-shadow:0 12px 28px rgba(37,211,102,0.35),0 0 0 0 rgba(37,211,102,0.5);}
+  70%{box-shadow:0 12px 28px rgba(37,211,102,0.35),0 0 0 14px rgba(37,211,102,0);}
+  100%{box-shadow:0 12px 28px rgba(37,211,102,0.35),0 0 0 0 rgba(37,211,102,0);}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  .reveal{opacity:1;transform:none;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#top" class="logo">PULIDOS <span>EL INIGUALABLE</span></a>
+    <nav id="nav">
+      <ul>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#antes-despues">Antes / Después</a></li>
+        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#opiniones">Opiniones</a></li>
+        <li><a href="#faq">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a href="https://wa.me/5491122662159?text=Hola!%20Quiero%20pedir%20un%20presupuesto%20sin%20cargo%20para%20pulir%20mi%20piso." target="_blank" rel="noopener" class="btn header-cta">
+      WhatsApp
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Pulido y restauración de pisos</span>
+        <h1>Devolvemos<br>el <em>brillo</em><br>que tu piso<br>se merece.</h1>
+        <p class="lead">Pulimos, lustramos y restauramos mármol, granito, mosaico, madera, hormigón y cemento alisado. Sin reemplazar el piso, sin obra: solo el resultado que buscabas.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/5491122662159?text=Hola!%20Quiero%20pedir%20un%20presupuesto%20sin%20cargo%20para%20pulir%20mi%20piso." target="_blank" rel="noopener" class="btn">
+            Pedir presupuesto sin cargo
+          </a>
+          <a href="#servicios" class="btn btn-outline">Ver servicios</a>
+        </div>
+        <p class="hero-note">Deslizá la imagen <b>→</b> mirá el antes y el después real de un trabajo nuestro.</p>
+      </div>
+      <div>
+        <div class="compare" id="compare">
+          <img src="img/antesdespues3.avif" alt="Piso granítico antes de pulir" style="object-position:left;">
+          <div class="after-wrap" id="afterWrap">
+            <img src="img/antesdespues3.avif" alt="Piso granítico después de pulir, con brillo espejo" style="object-position:left;">
+          </div>
+          <div class="compare-handle" id="compareHandle"></div>
+          <span class="compare-tag left">Antes</span>
+          <span class="compare-tag right">Después</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Lo que hacemos</span>
+        <h2>Servicios de pulido a medida de cada superficie</h2>
+        <p>Cada material se trabaja distinto. Elegimos el abrasivo, la velocidad y el sellado correcto para cada piso, sin arriesgar el resultado.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="num">01</span>
+          <h3>Pulido de pisos de madera</h3>
+          <p>Rebajamos y pulimos parquet, pinotea y tarugado, pareja y sin marcas de máquina.</p>
+          <span class="benefit">Piso como nuevo, sin cambiarlo</span>
+        </div>
+        <div class="service-card">
+          <span class="num">02</span>
+          <h3>Plastificado de pisos de madera</h3>
+          <p>Sellamos la madera pulida con plastificado de alta resistencia al tránsito diario.</p>
+          <span class="benefit">Protección de larga duración</span>
+        </div>
+        <div class="service-card">
+          <span class="num">03</span>
+          <h3>Hidrolaqueado</h3>
+          <p>Terminación al agua para madera: brillo parejo, bajo olor y secado más rápido.</p>
+          <span class="benefit">Acabado prolijo y duradero</span>
+        </div>
+        <div class="service-card">
+          <span class="num">04</span>
+          <h3>Pulido de granito</h3>
+          <p>Recuperamos el brillo original del granito opaco, rayado o desgastado por el uso.</p>
+          <span class="benefit">Brillo espejo garantizado</span>
+        </div>
+        <div class="service-card">
+          <span class="num">05</span>
+          <h3>Pulido de mármol</h3>
+          <p>Nivelamos y abrillantamos mármol en pisos y superficies, eliminando manchas y opacidad.</p>
+          <span class="benefit">Superficie lisa y luminosa</span>
+        </div>
+        <div class="service-card">
+          <span class="num">06</span>
+          <h3>Restauración de mármol y granito</h3>
+          <p>Recuperamos pisos deteriorados, con rayones profundos o manchas de años.</p>
+          <span class="benefit">Le devolvemos la vida al piso</span>
+        </div>
+        <div class="service-card">
+          <span class="num">07</span>
+          <h3>Pulido de mesadas de mármol</h3>
+          <p>Restauramos mesadas de cocina y baño sin necesidad de reemplazarlas.</p>
+          <span class="benefit">Ahorrás el costo de una mesada nueva</span>
+        </div>
+        <div class="service-card">
+          <span class="num">08</span>
+          <h3>Abrillantado de superficies</h3>
+          <p>Lustrado final que deja un acabado espejo con protección de larga duración.</p>
+          <span class="benefit">Terminación premium</span>
+        </div>
+        <div class="service-card">
+          <span class="num">09</span>
+          <h3>Reparación y recuperación de pisos</h3>
+          <p>También trabajamos hormigón y cemento alisado, opacos o dañados por el tiempo.</p>
+          <span class="benefit">Solución para todo tipo de piso</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MATERIALES -->
+  <section class="materials">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:0;">
+        <span class="eyebrow">Todo tipo de pisos</span>
+        <h2>Trabajamos con estos materiales</h2>
+        <div class="chip-row">
+          <span class="chip">Mármol</span>
+          <span class="chip">Granito</span>
+          <span class="chip">Mosaico</span>
+          <span class="chip">Madera</span>
+          <span class="chip">Hormigón</span>
+          <span class="chip">Cemento alisado</span>
+          <span class="chip">Y más...</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUE ELEGIRNOS -->
+  <section id="por-que">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Por qué elegirnos</span>
+        <h2>Confianza que se construye, resultado que se siente</h2>
+      </div>
+      <div class="why-grid reveal">
+        <div class="why-item">
+          <div class="why-icon">✦</div>
+          <h4>Brillo excepcional</h4>
+          <p>Acabado espejo de alta durabilidad en cada trabajo que entregamos.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">◈</div>
+          <h4>Protección y resistencia</h4>
+          <p>Tratamientos protectores que cuidan tu inversión a largo plazo.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">◐</div>
+          <h4>Todo tipo de pisos</h4>
+          <p>Mosaico, mármol, granito, hormigón, madera y más superficies.</p>
+        </div>
+        <div class="why-item">
+          <div class="why-icon">✓</div>
+          <h4>Experiencia y confianza</h4>
+          <p>Compromiso, seriedad y resultados garantizados en cada visita.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANTES Y DESPUES -->
+  <section id="antes-despues" class="ad-strip">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Resultados reales</span>
+        <h2>Antes y después de nuestros trabajos</h2>
+        <p>Estas son fotos de pisos que pulimos: sin retoques, sin filtros. El brillo es el resultado del tratamiento, no de la cámara.</p>
+      </div>
+      <div class="ad-grid">
+        <div class="ad-card reveal shine">
+          <img src="img/antesdespues1.avif" alt="Piso graniplus antes y después del pulido, con brillo espejo final" loading="lazy">
+        </div>
+        <div class="ad-card reveal shine">
+          <img src="img/antesdespues2.avif" alt="Piso de parquet espina de pez antes y después del pulido y plastificado" loading="lazy">
+        </div>
+        <div class="ad-card reveal shine">
+          <img src="img/antesdespues4.avif" alt="Piso cerámico antes y después del pulido y abrillantado" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERIA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Galería</span>
+        <h2>Pisos de madera recién entregados</h2>
+      </div>
+      <div class="work-grid reveal">
+        <a href="img/piso1.avif" target="_blank" rel="noopener">
+          <img src="img/piso1.avif" alt="Piso de madera pulido e hidrolaqueado en ambiente luminoso" loading="lazy">
+        </a>
+        <a href="img/piso2.avif" target="_blank" rel="noopener">
+          <img src="img/piso2.avif" alt="Piso de parquet en punta de diamante recién plastificado" loading="lazy">
+        </a>
+        <a href="img/piso3.avif" target="_blank" rel="noopener">
+          <img src="img/piso3.avif" alt="Detalle de piso de madera pulido en pasillo" loading="lazy">
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <section id="proceso" class="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Cómo trabajamos</span>
+        <h2>Un proceso claro, de principio a fin</h2>
+        <p>Cinco pasos, en este orden, para que sepas exactamente qué esperar en cada visita.</p>
+      </div>
+      <div class="process-list reveal">
+        <div class="process-item">
+          <span class="step">01</span>
+          <div>
+            <h4>Consulta por WhatsApp</h4>
+            <p>Nos contás qué piso tenés y qué problema querés resolver: rayones, opacidad, manchas o desgaste.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="step">02</span>
+          <div>
+            <h4>Presupuesto sin cargo</h4>
+            <p>Evaluamos el material y el estado del piso, y te pasamos un presupuesto claro, sin compromiso.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="step">03</span>
+          <div>
+            <h4>Pulido de la superficie</h4>
+            <p>Rebajamos y pulimos con la maquinaria y el abrasivo correcto para tu tipo de piso.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="step">04</span>
+          <div>
+            <h4>Sellado y protección</h4>
+            <p>Aplicamos lustrado, plastificado o tratamiento protector según el material trabajado.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <span class="step">05</span>
+          <div>
+            <h4>Entrega con brillo espejo</h4>
+            <p>Te dejamos el piso terminado, protegido y listo para usar de inmediato.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OPINIONES -->
+  <section id="opiniones">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Opiniones</span>
+        <h2>Lo que dicen nuestros clientes</h2>
+        <p>Espacio reservado para reseñas reales de clientes. Se actualiza a medida que llegan.</p>
+      </div>
+      <div class="testi-grid reveal">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Espacio disponible para tu opinión sobre el trabajo realizado."</p>
+          <div class="testi-name">— Cliente de CABA</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Espacio disponible para tu opinión sobre el trabajo realizado."</p>
+          <div class="testi-name">— Cliente de GBA</div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p>"Espacio disponible para tu opinión sobre el trabajo realizado."</p>
+          <div class="testi-name">— Cliente comercial</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2>Antes de escribirnos, quizás esto ya lo responde</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q">¿Cuánto tarda el pulido de un piso? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Depende del material, la superficie a tratar y su estado actual. Te damos un tiempo estimado real cuando vemos el piso o las fotos que nos envíes por WhatsApp.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Con qué materiales trabajan? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Mármol, granito, mosaico, madera, hormigón, cemento alisado y otras superficies similares.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Necesito desocupar la casa mientras trabajan? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">No es necesario desocupar la vivienda por completo, pero sí despejar el ambiente donde trabajamos para poder moverte con la máquina sin obstáculos.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿El presupuesto tiene costo? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">No, el presupuesto es sin cargo. Nos escribís por WhatsApp, nos contás tu caso y te respondemos con el costo estimado.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Cuánto dura el brillo después del pulido? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Con el tratamiento protector adecuado (sellado, plastificado o hidrolaqueado según el material) el brillo se mantiene por mucho tiempo con un mantenimiento normal.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">¿Trabajan en hogares, oficinas y comercios? <span class="plus">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">Sí, trabajamos en hogares, oficinas, comercios, consorcios e industrias, con planes de mantenimiento a medida para cada caso.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final">
+    <div class="wrap reveal">
+      <span class="eyebrow" style="justify-content:center;">Presupuesto sin cargo</span>
+      <h2>¿Le devolvemos el brillo a tu piso?</h2>
+      <p>Contanos qué piso tenés y en qué estado está. Te respondemos por WhatsApp con un presupuesto claro, sin vueltas.</p>
+      <div class="hero-cta">
+        <a href="https://wa.me/5491122662159?text=Hola!%20Quiero%20pedir%20un%20presupuesto%20sin%20cargo%20para%20pulir%20mi%20piso." target="_blank" rel="noopener" class="btn">
+          Escribinos al 11 2266-2159
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Pulidos El Inigualable</h4>
+        <p>Devolvemos el brillo que tu piso se merece. Pulido, lustrado y restauración de pisos para hogares, oficinas, comercios, consorcios e industrias.</p>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <a href="https://wa.me/5491122662159" target="_blank" rel="noopener">WhatsApp: 11 2266-2159</a>
+        <a href="https://instagram.com/pulidoselinigualable" target="_blank" rel="noopener">Instagram: @pulidoselinigualable</a>
+        <a href="https://facebook.com/PulidosElInigualable" target="_blank" rel="noopener">Facebook: Pulidos El Inigualable</a>
+      </div>
+      <div>
+        <h4>Servicios</h4>
+        <p>Pulido de mármol y granito</p>
+        <p>Pulido y plastificado de madera</p>
+        <p>Hidrolaqueado</p>
+        <p>Restauración y mantenimiento</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pulidos El Inigualable · Presupuesto sin cargo</span>
+      <span>Confianza que se construye, resultado que se siente.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5491122662159?text=Hola!%20Quiero%20pedir%20un%20presupuesto%20sin%20cargo%20para%20pulir%20mi%20piso." target="_blank" rel="noopener" class="wa-float" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.687 4.564 1.872 6.417L4 29l7.771-1.84A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm6.977 17.026c-.294.828-1.463 1.516-2.398 1.716-.638.135-1.472.243-4.278-.918-3.588-1.485-5.896-5.13-6.076-5.368-.176-.238-1.457-1.94-1.457-3.7 0-1.76.923-2.626 1.25-2.985.294-.323.688-.404.917-.404.229 0 .458.002.658.012.211.01.494-.08.773.59.294.706 1.003 2.437 1.09 2.615.088.178.147.386.03.622-.117.238-.176.386-.353.594-.176.208-.372.464-.53.623-.176.178-.36.372-.155.73.206.357.914 1.51 1.964 2.446 1.35 1.204 2.489 1.577 2.845 1.755.357.178.564.148.774-.09.21-.238.888-1.035 1.126-1.39.235-.357.47-.297.792-.178.324.118 2.058.97 2.41 1.148.353.178.588.267.674.416.088.148.088.856-.206 1.684z"/></svg>
+</a>
+
+<script>
+// Mobile nav toggle
+const navToggle = document.getElementById('navToggle');
+const nav = document.getElementById('nav');
+navToggle.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  navToggle.textContent = nav.classList.contains('open') ? '✕' : '☰';
+});
+nav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    navToggle.textContent = '☰';
+  });
+});
+
+// Header background on scroll
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  header.style.background = window.scrollY > 40 ? 'rgba(18,18,20,0.97)' : 'rgba(18,18,20,0.85)';
+});
+
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if (!isOpen) {
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+// Before/after drag compare slider
+const compare = document.getElementById('compare');
+const afterWrap = document.getElementById('afterWrap');
+const handle = document.getElementById('compareHandle');
+let dragging = false;
+
+function setPosition(x) {
+  const rect = compare.getBoundingClientRect();
+  let pct = ((x - rect.left) / rect.width) * 100;
+  pct = Math.max(6, Math.min(94, pct));
+  afterWrap.style.width = pct + '%';
+  handle.style.left = pct + '%';
+}
+
+function autoSlide() {
+  let pct = 30;
+  let dir = 1;
+  setInterval(() => {
+    if (dragging) return;
+    pct += dir * 0.35;
+    if (pct > 70 || pct < 30) dir *= -1;
+    afterWrap.style.width = pct + '%';
+    handle.style.left = pct + '%';
+  }, 40);
+}
+autoSlide();
+
+compare.addEventListener('pointerdown', (e) => { dragging = true; setPosition(e.clientX); });
+window.addEventListener('pointerup', () => dragging = false);
+window.addEventListener('pointermove', (e) => { if (dragging) setPosition(e.clientX); });
+compare.addEventListener('touchstart', (e) => { dragging = true; setPosition(e.touches[0].clientX); }, {passive:true});
+compare.addEventListener('touchmove', (e) => { if (dragging) setPosition(e.touches[0].clientX); }, {passive:true});
+window.addEventListener('touchend', () => dragging = false);
+</script>
+
+</body>
+</html>
